@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="hi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ज़मीन साथी</title>
+<meta name="claude:search" content="बिहार के ज़मीन के कामों की आसान हिंदी गाइड: दाखिल-खारिज, LPC, लगान और परिमार्जन के स्टेप, कागज़ और सरकारी पोर्टल के लिंक।">
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f7f1;--card:#fff;--ink:#16261c;--g:#1d6b42;--on:#fff;--y:#f2c14e;--line:#cfdccf;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#101a13;--card:#19271d;--ink:#e8f1e9;--g:#7fd0a1;--on:#0d1a11;--line:#31483a}}
+:root[data-theme=dark]{--bg:#101a13;--card:#19271d;--ink:#e8f1e9;--g:#7fd0a1;--on:#0d1a11;--line:#31483a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Mukta,sans-serif}
+main{max-width:640px;margin:auto;padding:16px}h1{color:var(--g);font-size:2.2rem;margin:.2em 0;border-bottom:6px solid var(--y)}
+details{background:var(--card);border:1px solid var(--line);border-radius:8px;margin:10px 0;padding:12px}
+summary{font-weight:700;font-size:1.15rem;cursor:pointer}p.t{white-space:pre-line}
+.b{display:inline-block;background:var(--g);color:var(--on);border:0;border-radius:6px;padding:10px 16px;margin:4px 4px 4px 0;font:700 1rem Mukta,sans-serif;text-decoration:none;cursor:pointer}
+input,textarea{width:100%;padding:8px;font:inherit;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:6px}
+label{display:block;margin-top:12px;font-weight:700}[hidden]{display:none!important}
+</style></head><body><main>
+<h1>ज़मीन साथी</h1>
+<p><b>यह सरकारी वेबसाइट नहीं है।</b> आवेदन सिर्फ़ सरकारी पोर्टल पर होता है। OTP या पासवर्ड किसी को न बताएँ।</p>
+<section id="home">
+<p class="t" id="notice"></p><div id="list"></div>
+<a class="b" id="wa" target="_blank" rel="noopener" hidden>WhatsApp पर मदद लें</a>
+<details><summary>वंशावली बनाएँ</summary>
+<p>यह सिर्फ़ मसौदा (ड्राफ्ट) है, प्रमाण पत्र नहीं। प्रमाण के लिए इसे सरपंच या पंचायत सचिव के पास ले जाएँ और पूछें कि अभी कौन जारी करता है। आपका लिखा कहीं सेव नहीं होता।</p>
+<label>आवेदक का नाम<input id="v_a"></label>
+<label>गाँव, पंचायत, अंचल, ज़िला<input id="v_g"></label>
+<label>मूल पूर्वज (दादा/परदादा) का नाम<input id="v_p"></label>
+<label>वारिस (हर लाइन में: नाम, किसके बेटे/बेटी, जीवित या मृत)<textarea id="v_w" rows="5"></textarea></label>
+<button class="b" id="v_make">मसौदा बनाएँ</button>
+<textarea id="v_out" rows="10" readonly hidden aria-label="वंशावली का मसौदा"></textarea>
+<p>कागज़: पहचान पत्र, पता, ज़मीन के कागज़, शपथ पत्र और गवाह (पंचायत से पूछें)।</p>
+<a class="b" href="https://dlrs.bihar.gov.in/" target="_blank" rel="noopener">भूमि सर्वे पोर्टल (सर्वे की वंशावली, प्रपत्र 3(1))</a>
+</details>
+
+</section>
+<section id="manage" hidden>
+<h2>बदलाव करें</h2>
+<p id="status">सिर्फ़ मालिक के लिए। लॉगिन करें।</p>
+<div id="login"><label>ईमेल<input id="em" type="email"></label><label>पासवर्ड<input id="pw" type="password"></label><button class="b" id="in">लॉगिन करें</button></div>
+<div id="panel" hidden><div id="fields"></div>
+<button class="b" id="save" disabled>सेव करें</button> <button class="b" id="out">लॉगआउट</button></div> <a href="#home">वापस</a>
+</section>
+</main>
+<script type="module">
+const P='https://biharbhumi.bihar.gov.in/';
+const S=[
+['दाखिल-खारिज (Mutation)',P,'ज़मीन खरीदने या विरासत में मिलने के बाद सरकारी रिकॉर्ड में नाम बदलवाना।\n\nकागज़: केवाला/रजिस्ट्री या वंशावली और मृत्यु प्रमाण पत्र, पुरानी लगान रसीद, पहचान पत्र, मोबाइल नंबर।\n\n1. पोर्टल पर रजिस्टर और लॉगिन करें।\n2. ऑनलाइन दाखिल-खारिज आवेदन चुनें।\n3. ज़िला, अंचल और ज़मीन का विवरण भरें।\n4. कागज़ अपलोड करके जमा करें।\n5. केस नंबर लिखकर रखें और उसी से स्थिति देखें।'],
+['LPC (भू-स्वामित्व प्रमाण पत्र)',P,'बैंक लोन जैसे कामों में लगता है।\n\nकागज़: जमाबंदी का विवरण, ताज़ा लगान रसीद, पहचान पत्र।\n\n1. पोर्टल पर लॉगिन करें।\n2. LPC आवेदन चुनें।\n3. खाता, खेसरा और रकबा भरें।\n4. कागज़ अपलोड करके जमा करें।\n5. केस नंबर से स्थिति देखें।'],
+['ऑनलाइन लगान','https://bhulagan.bihar.gov.in/','ज़रूरी: ज़िला, अंचल, मौज़ा और जमाबंदी की जानकारी।\n\n1. भू-लगान पोर्टल खोलें।\n2. ऑनलाइन भुगतान चुनें।\n3. अपनी जमाबंदी खोजें।\n4. नाम और बकाया जाँचें।\n5. भुगतान करके रसीद सेव करें।'],
+['रिकॉर्ड में गलती सुधार (परिमार्जन)','https://parimarjanplus.bihar.gov.in/','नाम, खाता, खेसरा या रकबा गलत हो तो।\n\nकागज़: गलती साबित करने वाले कागज़ (केवाला, खतियान, रसीद), पहचान पत्र।\n\n1. परिमार्जन प्लस पोर्टल पर लॉगिन करें।\n2. सुधार का प्रकार चुनें।\n3. सही विवरण भरें और सबूत अपलोड करें।\n4. आवेदन संख्या संभालकर रखें।'],
+['आवेदन अटक गया या रिजेक्ट हो गया?',P,'1. पोर्टल पर केस नंबर से स्थिति और कारण देखें।\n2. बताई गई कमी के कागज़ जुटाएँ।\n3. अंचल कार्यालय में राजस्व कर्मचारी या अंचल अधिकारी से मिलें।\n4. रिजेक्ट आदेश के खिलाफ़ अपील हो सकती है (DCLR)। समय-सीमा के लिए तुरंत पूछें या वकील से सलाह लें।\n\nहेल्पलाइन: 18003456215 (पोर्टल पर जाँच लें)']];
+let c={notice:'नियम बदल सकते हैं। आवेदन से पहले सरकारी पोर्टल पर जाँच लें।',wa:'8603436418',texts:S.map(s=>s[2])},ref;
+const $=i=>document.getElementById(i);
+const el=(t,o)=>Object.assign(document.createElement(t),o);
+function show(){
+ $('notice').textContent=c.notice;
+ const open=[...$('list').children].map(d=>d.open);
+ $('list').replaceChildren(...S.map((s,i)=>{const d=el('details',{open:!!open[i]});d.append(el('summary',{textContent:s[0]}),el('p',{className:'t',textContent:c.texts[i]}),el('a',{className:'b',href:s[1],target:'_blank',rel:'noopener',textContent:i==2?'लगान भरें और रसीद काटें':'सरकारी पोर्टल खोलें'}));return d}));
+ const n=String(c.wa).replace(/\D/g,'');$('wa').hidden=n.length<10;$('wa').href='https://wa.me/'+(n.length==10?'91'+n:n);
+}
+function form(){
+ const add=(name,v,t,id)=>{const l=el('label',{textContent:name});const f=el(t,{id,value:v});if(t=='textarea')f.rows=6;l.append(f);$('fields').append(l)};
+ $('fields').replaceChildren();add('WhatsApp नंबर (सबको दिखेगा)',c.wa,'input','f_wa');add('ऊपर की सूचना',c.notice,'textarea','f_n');
+ S.forEach((s,i)=>add(s[0],c.texts[i],'textarea','f'+i));
+}
+function route(){const m=location.hash=='#manage';$('manage').hidden=!m;$('home').hidden=m}
+addEventListener('hashchange',route);route();show();form();
+$('v_make').onclick=()=>{const v=i=>$(i).value.trim();$('v_out').hidden=false;
+$('v_out').value='वंशावली (मसौदा)\n\nआवेदक: '+v('v_a')+'\nपता: '+v('v_g')+'\nमूल पूर्वज: '+v('v_p')+'\n\nवारिस:\n'+v('v_w').split('\n').filter(Boolean).map((x,i)=>(i+1)+'. '+x).join('\n')+'\n\nआवेदक के हस्ताक्षर: ________';$('v_out').select()};
+const V='https://www.gstatic.com/firebasejs/12.0.0/firebase-';
+try{
+const [A,U,D]=await Promise.all(['app','auth','firestore'].map(n=>import(V+n+'.js')));
+const app=A.initializeApp({apiKey:"AIzaSyB54kTh0fr-0B8IVju1C_VT3oQxFQJ90Lw",authDomain:"zameen-saathi-6cc08.firebaseapp.com",projectId:"zameen-saathi-6cc08",appId:"1:264631321838:web:1611e7fb0f2e6d91cb9fff"});
+const auth=U.getAuth(app),ref=D.doc(D.getFirestore(app),'site','content');
+let loaded=false;
+async function load(){
+ const x=await D.getDoc(ref);
+ if(x.exists()){const d=x.data();c={...c,...d,texts:S.map((y,i)=>d.texts?.[i]??y[2])};show()}
+ form();loaded=true;$('save').disabled=false;
+}
+load().catch(()=>$('status').textContent='जानकारी लोड नहीं हुई। पेज दोबारा खोलें।');
+U.onAuthStateChanged(auth,user=>{$('login').hidden=!!user;$('panel').hidden=!user;$('status').textContent=user?'बदलाव करके "सेव करें" दबाएँ।':'सिर्फ़ मालिक के लिए। लॉगिन करें।'});
+$('in').onclick=()=>U.signInWithEmailAndPassword(auth,$('em').value.trim(),$('pw').value).catch(()=>$('status').textContent='लॉगिन नहीं हुआ। ईमेल और पासवर्ड जाँचें।');
+$('out').onclick=()=>U.signOut(auth);
+$('save').onclick=async()=>{
+ if(!loaded)return;
+ const n={wa:$('f_wa').value.trim(),notice:$('f_n').value,texts:S.map((y,i)=>$('f'+i).value)};
+ try{await D.setDoc(ref,n);c=n;show();$('status').textContent='सेव हो गया।'}
+ catch(e){$('status').textContent='सेव नहीं हुआ। नियम (rules) और लॉगिन जाँचें।'}
+};
+}catch(e){$('status').textContent='इंटरनेट जाँचें और पेज दोबारा खोलें।'}
+</script></body></html>
